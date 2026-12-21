@@ -256,6 +256,8 @@ public class NativeGLRender {
      */
     public native byte[] native_getPixel(int x, int y, int width, int height);
 
+    public native String getShadertoy2GLSL(String shadertoy);
+
     // Used to load the 'filterRenderEngine' library on application startup.
     static {
         System.loadLibrary("filterRenderEngine");

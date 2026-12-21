@@ -56,6 +56,8 @@ JNIEXPORT jobject JNICALL readPixel(JNIEnv *env, jobject instance, int x, int y,
 
 JNIEXPORT jbyteArray JNICALL getPixel(JNIEnv *env, jobject instance, int x, int y, int width, int height);
 
+JNIEXPORT jstring JNICALL getShadertoy2GLSL(JNIEnv *env, jobject instance, jstring shadertoy);
+
 #ifdef __cplusplus
     }
 #endif

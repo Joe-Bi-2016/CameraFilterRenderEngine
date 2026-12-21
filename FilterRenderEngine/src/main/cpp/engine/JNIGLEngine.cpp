@@ -4,6 +4,7 @@
 
 #include "JNIGLEngine.h"
 #include "util/LogUtil.h"
+#include "util/Shadertoy2GLSL.hpp"
 #include "render/GLRenderRoot.h"
 #include "render/GLQuadRenderPass.h"
 #include "render/GLDefaultShader.h"
@@ -334,6 +335,17 @@ JNIEXPORT jbyteArray JNICALL getPixel(JNIEnv *env, jobject instance, int x, int 
     return ret;
 }
 
+//-----------------------------------------------------------------------------------------//
+JNIEXPORT jstring JNICALL getShadertoy2GLSL(JNIEnv *env, jobject instance, jstring shadertoy)
+{
+    const char* sahdertoy_str = env->GetStringUTFChars(shadertoy, 0);
+    char* glsl = shadertoy2GLSL(sahdertoy_str);
+    env->ReleaseStringUTFChars(shadertoy, sahdertoy_str);
+    jstring jniglsl = env->NewStringUTF(glsl);
+    freeStandardGLSL(glsl);
+    return jniglsl;
+}
+
 #ifdef __cplusplus
     }
 #endif
@@ -364,6 +376,7 @@ static JNINativeMethod MethodLists[] =
     {"native_onDrawFrame",                  "(I)V",                                                         (void *)(onDrawFrame)},
     {"native_readPixel",                    "(IIII)Landroid/graphics/Bitmap;",                              (void *)(readPixel)},
     {"native_getPixel",                     "(IIII)[B",                                                     (void *)(getPixel)},
+    {"native_getShadertoy2GLSL",            "(Ljava/lang/String;)Ljava/lang/String",                        (void *)(getShadertoy2GLSL)},
 };
 
 //-----------------------------------------------------------------------------------------//
